@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-lg border border-gray-200">
+        
+        <!-- Title -->
+        <h1 class="text-3xl font-extrabold mb-6 text-center text-gray-800">
+            🎭 Sentiment Analyzer
+        </h1>
+
+        <!-- Input form -->
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+            <textarea 
+                name="text" 
+                rows="4" 
+                placeholder="Type something and discover the sentiment..." 
+                class="w-full border border-gray-300 rounded-xl p-4 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 transition resize-none shadow-sm">
+            </textarea>
+
+            <button type="submit" 
+                class="w-full bg-blue-500 text-white py-3 px-4 rounded-xl font-semibold shadow-md hover:bg-blue-600 transition">
+                🔍 Predict
+            </button>
+        </form>
+
+        <!-- Prediction Result -->
+        {% if sentiment %}
+            <div class="mt-8 text-center text-xl font-bold animate-fadeIn">
+                {% if sentiment == "Positive" %}
+                    <span class="inline-block bg-green-100 text-green-800 px-6 py-3 rounded-full shadow">
+                        😀 Positive
+                    </span>
+                {% elif sentiment == "Negative" %}
+                    <span class="inline-block bg-red-100 text-red-800 px-6 py-3 rounded-full shadow">
+                        😞 Negative
+                    </span>
+                {% elif sentiment == "Neutral" %}
+                    <span class="inline-block bg-yellow-100 text-yellow-800 px-6 py-3 rounded-full shadow">
+                        😐 Neutral
+                    </span>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- Error handling -->
+        {% if error %}
+            <div class="mt-4 text-center text-red-600 font-medium">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+
+        <!-- Divider -->
+        <div class="my-6 border-t border-gray-200"></div>
+
+        <!-- Logout -->
+        <div class="text-center">
+            <a href="{% url 'logout' %}" class="text-red-500 hover:underline font-medium transition">
+                🚪 Logout
+            </a>
+        </div>
+    </div>
+
+    <!-- Animations -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</body>
+</html>
